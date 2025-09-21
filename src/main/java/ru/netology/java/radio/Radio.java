@@ -1,29 +1,66 @@
 package ru.netology.java.radio;
 
-public class Radio { // СКИНУТЬ НА ГУГЛ ДИСК
+public class Radio {
     private int currentRadioStationNumber;
     private int currentSoundVolumeLevel;
+    // private int quantityOfRadioStations = 10;
+    private int quantityOfRadioStations;
 
+    // private int maxNewQuantityOfRadioStations = 50;
+    // private int minNewQuantityOfRadioStations = 1;
+
+    private int maxSoundVolumeLevel = 100;
+    private int minSoundVolumeLevel = 0;
+
+    private int newCurrentRadioStationMaxNumber;
+    private int newCurrentRadioStationMinNumber = 0;
+
+    public Radio(int quantityOfRadioStations) {
+        this.quantityOfRadioStations = quantityOfRadioStations;
+        this.newCurrentRadioStationMaxNumber = quantityOfRadioStations - 1;
+    }
+
+    public Radio() {
+        this.quantityOfRadioStations = 10;
+        this.newCurrentRadioStationMaxNumber = quantityOfRadioStations - 1;
+    }
 
     // РАЗДЕЛ РАБОТЫ С РАДИОСТАНЦИЯМИ
+//    public void setRadioStationsQuantity(int newQuantityOfRadioStations) {
+//
+//        if (newQuantityOfRadioStations > maxNewQuantityOfRadioStations) {
+//            return;
+//        }
+//
+//        if (newQuantityOfRadioStations < minNewQuantityOfRadioStations) {
+//            return;
+//        }
+//        quantityOfRadioStations = newQuantityOfRadioStations;
+//    }
+
+    public int getRadioStationsQuantity() {
+        return quantityOfRadioStations;
+    }
+
+
     public int getRadioStationNumber() {
         return currentRadioStationNumber;
     }
 
     public void setRadioStationNumber(int newCurrentRadioStationNumber) {
 
-        if (newCurrentRadioStationNumber > 9) {
+        if (newCurrentRadioStationNumber > newCurrentRadioStationMaxNumber) {
             return;
         }
 
-        if (newCurrentRadioStationNumber < 0) {
+        if (newCurrentRadioStationNumber < newCurrentRadioStationMinNumber) {
             return;
         }
         currentRadioStationNumber = newCurrentRadioStationNumber;
     }
 
     public void next() {
-        if (currentRadioStationNumber < 9) {
+        if (currentRadioStationNumber < newCurrentRadioStationMaxNumber) {
             currentRadioStationNumber = currentRadioStationNumber + 1;
         } else {
             currentRadioStationNumber = 0;
@@ -31,10 +68,10 @@ public class Radio { // СКИНУТЬ НА ГУГЛ ДИСК
     }
 
     public void prev() {
-        if (currentRadioStationNumber > 0) {
+        if (currentRadioStationNumber > newCurrentRadioStationMinNumber) {
             currentRadioStationNumber = currentRadioStationNumber - 1;
         } else {
-            currentRadioStationNumber = 9;
+            currentRadioStationNumber = quantityOfRadioStations - 1;
         }
     }
 
@@ -45,11 +82,11 @@ public class Radio { // СКИНУТЬ НА ГУГЛ ДИСК
 
     public void setSoundVolumeLevel(int newSoundVolumeLevel) {
 
-        if (newSoundVolumeLevel > 100) {
+        if (newSoundVolumeLevel > maxSoundVolumeLevel) {
             return;
         }
 
-        if (newSoundVolumeLevel < 0) {
+        if (newSoundVolumeLevel < minSoundVolumeLevel) {
             return;
         }
 
@@ -58,14 +95,14 @@ public class Radio { // СКИНУТЬ НА ГУГЛ ДИСК
 
     public void increase() {
 
-        if (currentSoundVolumeLevel < 100) {
+        if (currentSoundVolumeLevel < maxSoundVolumeLevel) {
             currentSoundVolumeLevel = currentSoundVolumeLevel + 1;
         }
     }
 
     public void decrease() {
 
-        if (currentSoundVolumeLevel > 0) {
+        if (currentSoundVolumeLevel > minSoundVolumeLevel) {
             currentSoundVolumeLevel = currentSoundVolumeLevel - 1;
         }
     }
